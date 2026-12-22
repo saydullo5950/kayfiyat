@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0624">
+<title>Senga kichkina syurpriz</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Manrope:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#f4edff;--pink:#ff6fd8;--blue:#5ce1ff;--vio:#8b5cf6}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:radial-gradient(120% 80% at 50% 110%,#3a1263,#170a3d 45%,#070316);user-select:none}
+#sky{position:fixed;inset:0;width:100%;height:100%}
+#dark{position:fixed;inset:0;background:#000;pointer-events:none;z-index:9;animation:dawn 3s forwards}
+@keyframes dawn{to{opacity:0}}
+h1,h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.1;text-shadow:0 0 30px #b06cff99}
+h1{font-size:clamp(2.2rem,9vw,4.2rem);font-style:italic}
+h2{font-size:clamp(1.7rem,7vw,2.8rem)}
+.scene{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:64px 18px calc(92px + env(safe-area-inset-bottom));text-align:center;opacity:0;visibility:hidden;transform:scale(1.15);filter:blur(12px);transition:1s cubic-bezier(.2,.7,.2,1)}
+.scene.on{opacity:1;visibility:visible;transform:none;filter:none}
+.btn{font:700 1rem Manrope,sans-serif;color:var(--ink);padding:15px 32px;border-radius:50px;border:1px solid #ffffff45;background:linear-gradient(120deg,#8b5cf666,#ff6fd855,#5ce1ff44);box-shadow:0 0 28px #c061ff77,inset 0 1px #fff5;cursor:pointer;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{box-shadow:0 0 48px #ff6fd8aa,inset 0 1px #fff5}}
+button:focus-visible{outline:2px solid var(--blue)}
+.line{min-height:2.4em;transition:.8s}.line.out{opacity:0;filter:blur(10px);transform:translateY(-14px)}
+.hide{opacity:0;pointer-events:none}#start{transition:1s}
+p{line-height:1.6;max-width:34ch;opacity:.85}
+#garden{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 16px;max-width:420px}
+.fl{width:110px;height:136px;background:none;border:0;position:relative;cursor:pointer;perspective:500px}
+.fl::after{content:'';position:absolute;left:54px;top:70px;width:3px;height:64px;background:linear-gradient(#4fd1a5,transparent)}
+.head{position:absolute;inset:0 0 26px;transform-style:preserve-3d;transform:rotateX(38deg);z-index:1;filter:drop-shadow(0 0 10px var(--c))}
+.head i{position:absolute;left:35px;top:5px;width:40px;height:52px;transform-origin:50% 100%;border-radius:50% 50% 45% 45%/62% 62% 38% 38%;background:linear-gradient(#fff 0,var(--c) 30%,#35105f);transform:rotate(var(--a)) rotateX(-78deg) scale(.6);transition:transform 1.8s cubic-bezier(.3,1.3,.5,1) var(--d)}
+.bloom .head i{transform:rotate(var(--a)) rotateX(var(--o)) scale(var(--s))}
+.head b{position:absolute;left:44px;top:46px;width:22px;height:22px;border-radius:50%;background:radial-gradient(#fff,#ffd36b 60%,#ff8a5c);transform:translateZ(18px)}
+.fl.done .head{filter:drop-shadow(0 0 22px var(--c)) brightness(1.3)}
+.glass{background:#ffffff12;border:1px solid #ffffff30;border-radius:28px 8px;padding:18px 22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#field{position:relative;width:min(100%,440px);height:46vh;overflow:hidden}
+.star{position:absolute;width:52px;height:52px;border:0;background:none;color:#ffe9a8;font-size:30px;text-shadow:0 0 16px #ffc94d;cursor:pointer;animation:float 2.6s ease-in-out infinite alternate}
+@keyframes float{from{transform:translateY(-10px) rotate(-12deg) scale(.85)}to{transform:translateY(12px) rotate(14deg) scale(1.1)}}
+#gift{width:170px;height:170px;position:relative;background:none;border:0;cursor:pointer;margin-top:40px;filter:drop-shadow(0 0 24px #a45cff);animation:float 2s ease-in-out infinite alternate}
+#gift span{position:absolute;left:10px;right:10px;bottom:0;height:115px;border-radius:6px 6px 18px 18px;background:linear-gradient(90deg,#6d35d9 42%,#7ff0ff 42% 58%,#4a1fa8 58%)}
+#gift span+span{left:0;right:0;bottom:108px;height:36px;border-radius:8px;background:linear-gradient(90deg,#a56bff 43%,#c9f8ff 43% 57%,#7c45e6 57%);transition:1s cubic-bezier(.3,1.5,.5,1)}
+#gift.open{animation:none}#gift.open span+span{transform:translate(45px,-85px) rotate(38deg)}
+#pad{width:min(100%,460px);height:46vh;touch-action:none;border-radius:8px 32px;border:1px solid #ffffff35;background:#0a042266}
+#dock{position:fixed;left:8px;right:8px;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center;gap:6px;transition:1s;z-index:3}
+#dock button{flex:1;max-width:92px;padding:9px 2px;font:700 .72rem Manrope,sans-serif;color:var(--ink);background:#ffffff12;border:1px solid #ffffff28;border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+#dock button.cur{background:#8b5cf688;box-shadow:0 0 18px #b06cff}
+#dock button.ok{border-color:var(--blue)}
+.top{position:fixed;top:calc(10px + env(safe-area-inset-top));z-index:4;width:46px;height:46px;border-radius:50%;border:1px solid #ffffff30;background:#ffffff12;color:var(--ink);font-size:20px}
+#mus{right:12px}
+#moon{left:12px;background:radial-gradient(circle at 68% 35%,#1b0d46 42%,#fff3cf 45%);box-shadow:0 0 24px #ffe9a877;border:0}
+#toast{position:fixed;left:50%;top:70px;width:min(90%,380px);translate:-50% -20px;opacity:0;pointer-events:none;transition:.6s;z-index:8;text-align:center;font:italic 500 1.35rem 'Cormorant Garamond',Georgia,serif;background:#2a125ce6}
+#toast.on{opacity:1;translate:-50% 0}
+@media(max-height:650px){.fl{zoom:.8}#field,#pad{height:40vh}}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas><div id="dark"></div>
+<button class="top hide" id="moon" aria-label="Oy"></button>
+<button class="top hide" id="mus" aria-label="Musiqa">♫</button>
+
+<section class="scene on" id="intro">
+<h1 class="line out" id="line"></h1>
+<button class="btn hide" id="start">Boshlash</button>
+</section>
+
+<section class="scene" id="s0">
+<h2>Bugun kayfiyatingni biroz bo‘lsa ham ko‘tarishni xohladim bolajonm ozimmi</h2>
+<div id="garden"></div>
+<p>Har bir gulni bos, ichida senga xabar bor asalim bolam.</p>
+<button class="btn" id="rand">Menga yaxshi gap ayt</button>
+</section>
+<section class="scene" id="s1">
+<h2>Yulduzlarni yig‘</h2><p id="score">0 / 12 ta yulduz</p><div id="field"></div>
+</section>
+<section class="scene" id="s2">
+<h2>Senga sovg‘a</h2><button id="gift" aria-label="Sovg‘ani ochish"><span></span><span></span></button><p id="gtext">Qutini uch marta bos.</p>
+</section>
+<section class="scene" id="s3">
+<h2>Nur bilan chiz</h2><canvas id="pad"></canvas><p id="dtext">Barmog‘ing bilan xohlagan narsangni chiz.</p>
+<button class="btn" id="clear">Tozalash</button>
+</section>
+<section class="scene" id="end">
+<h1>Umid qilamanki, endi zerikmayapsan.</h1><h2>Har doim kayfiyating yaxshi bo‘lsin!</h2>
+<button class="btn" id="back">Bog‘ga qaytish</button>
+</section>
+
+<nav id="dock" class="hide"></nav>
+<div id="toast" class="glass" role="status"></div>
+
+<script>
+const $=q=>document.querySelector(q),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.random()*a.length|0],wait=ms=>new Promise(r=>setTimeout(r,ms));
+const COL=['#ff6fd8','#5ce1ff','#b794ff','#ffc46b'];
+
+/* Osmon: bitta canvas, tayyor sprite */
+const cv=$('#sky'),g=cv.getContext('2d');let W,H,stars=[],flies=[],parts=[],flash=0,fire=false;
+const glow=COL.map(c=>{const s=document.createElement('canvas');s.width=s.height=32;const x=s.getContext('2d'),r=x.createRadialGradient(16,16,0,16,16,16);r.addColorStop(0,'#fff');r.addColorStop(.25,c);r.addColorStop(1,c+'00');x.fillStyle=r;x.fillRect(0,0,32,32);return s});
+function size(){const d=Math.min(devicePixelRatio||1,1.5);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;g.setTransform(d,0,0,d,0,0);
+stars=Array.from({length:Math.min(140,W*H/5000|0)},()=>({x:R(0,W),y:R(0,H),s:R(2,8),p:R(0,7),c:Math.random()*3|0}))}
+size();addEventListener('resize',size);
+function burst(x,y,n=50,sp=4){const c=Math.random()*4|0;for(let i=0;i<n&&parts.length<500;i++){const a=R(0,7),v=R(.5,sp);parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c})}}
+function release(n){for(let i=0;i<n;i++)flies.push({x:W/2,y:H*.6,vx:R(-3,3),vy:R(-4,0),c:i%3,s:R(9,16),p:R(0,7)})}
+let last=0,next=0;
+function loop(t){requestAnimationFrame(loop);const k=Math.min((t-last)/16.7,3);last=t;
+g.clearRect(0,0,W,H);g.globalCompositeOperation='lighter';
+for(const s of stars){g.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));s.y-=.04*s.s*k/4;if(s.y<0)s.y=H;g.drawImage(glow[s.c],s.x,s.y,s.s,s.s)}
+if(fire&&t>next){next=t+R(250,650);burst(R(W*.1,W*.9),R(H*.08,H*.55),80,5);chime(pick([523,659,784]),.05)}
+parts=parts.filter(p=>p.l>0);
+for(const p of parts){p.x+=p.vx*k;p.y+=p.vy*k;p.vy+=.035*k;p.vx*=.985;p.l-=.012*k;g.globalAlpha=Math.max(p.l,0);g.drawImage(glow[p.c],p.x-6,p.y-6,12,12)}
+for(const f of flies){f.vx+=(Math.sin(t/700+f.p)*.09+(W/2-f.x)*.0001)*k;f.vy+=(Math.cos(t/500+f.p)*.1+(H*.45-f.y)*.0001)*k;f.vx*=.985;f.vy*=.985;f.x+=f.vx*k;f.y+=f.vy*k;
+ g.save();g.translate(f.x,f.y);g.rotate(f.vx*.18);const w=.2+.8*Math.abs(Math.sin(t/90+f.p)),s=f.s;g.fillStyle=COL[f.c];
+ for(const d of[-1,1]){g.save();g.scale(d*w,1);g.globalAlpha=.75;g.beginPath();g.moveTo(0,0);g.bezierCurveTo(s*.4,-s*1.8,s*2.2,-s*1.3,s*.3,0);g.bezierCurveTo(s*1.7,s*.3,s*.8,s*1.7,0,s*.3);g.fill();g.restore()}
+ g.globalAlpha=1;g.drawImage(glow[f.c],-6,-s*.6,12,s*1.4);g.restore();
+ if(Math.random()<.05&&parts.length<400)parts.push({x:f.x,y:f.y,vx:0,vy:0,l:.6,c:f.c})}
+g.globalCompositeOperation='source-over';
+if(flash>0){g.globalAlpha=flash;g.fillStyle='#f3d9ff';g.fillRect(0,0,W,H);flash-=.012*k}g.globalAlpha=1}
+requestAnimationFrame(loop);
+
+/* Musiqa: fayl kerak emas */
+let ac,out,tune,playing=false,step=0;
+function chime(f,v=.08,d=1.6){if(!playing)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.frequency.value=f;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v,t+.03);a.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(a);a.connect(out);o.start(t);o.stop(t+d)}
+function music(on){const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
+if(!ac){ac=new A;out=ac.createGain();out.connect(ac.destination);const d=ac.createDelay(),fb=ac.createGain();d.delayTime.value=.38;fb.gain.value=.35;out.connect(d);d.connect(fb);fb.connect(d);d.connect(ac.destination)}
+ac.resume();playing=on;clearInterval(tune);$('#mus').textContent=on?'♫':'✕';
+if(on)tune=setInterval(()=>{const n=[262,330,392,494,587,494,392,330,220,262,330,392,523,392,330,262];chime(n[step%16],.06,2);if(step%8==0)chime(n[step%16]/2,.08,4);step++},480)}
+$('#mus').onclick=()=>music(!playing);
+document.addEventListener('visibilitychange',()=>ac&&(document.hidden?ac.suspend():ac.resume()));
+
+let timer;function say(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(timer);timer=setTimeout(()=>t.classList.remove('on'),3600)}
+
+/* Kirish */
+(async()=>{await wait(1500);const l=$('#line');for(const m of['Zinnura Zerikib qoldingmi asal bolajonm ozimmi sen uchun?','Unda senga kichkina syurprizim bor shakarim','Tayyormisan?']){l.textContent=m;l.classList.remove('out');await wait(2400);if(m!='Tayyormisan?'){l.classList.add('out');await wait(900)}}$('#start').classList.remove('hide')})();
+
+/* Sahnalar va topshiriqlar */
+const names=['Bog‘','Yulduzlar','Sovg‘a','Chizish'],done=[0,0,0,0];let finished=false;
+function show(id){document.querySelectorAll('.scene').forEach(s=>s.classList.toggle('on',s.id==id));[...$('#dock').children].forEach((b,i)=>{b.classList.toggle('cur','s'+i==id);b.classList.toggle('ok',!!done[i]);b.textContent=(done[i]?'✓ ':'')+names[i]})}
+names.forEach((n,i)=>{const b=document.createElement('button');b.onclick=()=>{show('s'+i);burst(W/2,H/2,30);if(i==3)requestAnimationFrame(fit)};$('#dock').append(b)});
+async function complete(i){if(done[i])return;done[i]=1;const cur=document.querySelector('.scene.on').id;show(cur);
+if(done.every(x=>x)&&!finished){finished=true;await wait(3800);show('end');fire=true;release(6)}
+else if(!finished)say('Ajoyib! Pastdan keyingi sirni tanla.')}
+$('#back').onclick=()=>{fire=false;show('s0')};
+
+$('#start').onclick=async()=>{$('#start').classList.add('hide');music(true);flash=1;burst(W/2,H/2,200,11);
+await wait(700);show('s0');release(W<500?9:15);['#dock','#mus','#moon'].forEach(q=>$(q).classList.remove('hide'));
+await wait(600);document.querySelectorAll('.fl').forEach((f,i)=>setTimeout(()=>f.classList.add('bloom'),i*350))};
+
+/* Gullar */
+const notes=['Sening kulging mening kunimni yoritib yuboradi.','issiqroq kiyinib yur bolam.','seni yahshi koraman bolam.','Bugun senga yaxshi bir narsa nasib qilsin.','Sen borligingning o‘zi go‘zal.'];
+notes.forEach((m,i)=>{const b=document.createElement('button');b.className='fl';b.setAttribute('aria-label','Gul '+(i+1));b.style.setProperty('--c',COL[i%3]);
+let h='<span class="head">';[[8,28,1.1,0],[6,48,.82,22]].forEach(([n,o,s,off],r)=>{for(let j=0;j<n;j++)h+=`<i style="--a:${j*360/n+off}deg;--o:-${o}deg;--s:${s};--d:${r*.25+j*.04}s"></i>`});
+b.innerHTML=h+'<b></b></span>';let seen=new Set;
+b.onclick=()=>{say(m);b.classList.add('done');const r=b.getBoundingClientRect();burst(r.x+55,r.y+55,30,3);chime(523+i*90,.1);if(document.querySelectorAll('.fl.done').length==5)complete(0)};$('#garden').append(b)});
+const rnd=['issiqroq kiyinib yur pastga tushsenham.','Sen meni ogay hotinimsan.','Eng yaxshi kunlaring hali oldinda.','Bugun o‘zingni ozroq erkalat.','Orzuing sari kichik qadam ham hisob.','Senga tinchlik va yengillik tilayman.'];let prev;
+$('#rand').onclick=()=>{let m;do m=pick(rnd);while(m==prev);say(prev=m);release(1);if(flies.length>24)flies.shift()};
+
+/* Yulduz o‘yini */
+let n=0;function addStar(){const s=document.createElement('button');s.className='star';s.textContent='✦';s.setAttribute('aria-label','Yulduz');s.style.cssText=`left:${R(0,82)}%;top:${R(3,80)}%;animation-delay:-${R(0,2)}s`;
+s.onclick=()=>{const r=s.getBoundingClientRect();burst(r.x+26,r.y+26,24,3);s.remove();n++;chime(600+n*60,.1);$('#score').textContent=n<12?n+' / 12 ta yulduz':'Butun osmon endi seniki!';
+if(n<8)addStar();if(n==12){complete(1);const b=document.createElement('button');b.className='btn';b.textContent='Yana o‘ynash';b.onclick=()=>{n=0;b.remove();$('#score').textContent='0 / 12 ta yulduz';for(let i=0;i<5;i++)addStar()};$('#field').append(b)}};$('#field').append(s)}
+for(let i=0;i<5;i++)addStar();
+
+/* Sovg‘a */
+let taps=0;$('#gift').onclick=()=>{const r=$('#gift').getBoundingClientRect();taps++;burst(r.x+85,r.y+60,taps<3?15:150,taps<3?3:8);chime(300+taps*150,.12);
+if(taps<3)$('#gtext').textContent=taps==1?'Qimirlayapti... yana bir marta.':'Ozgina qoldi!';
+if(taps==3){$('#gift').classList.add('open');release(5);$('#gtext').textContent='Ichida bitta kupon: istagan paytingda bir piyola issiq choy va zerikarli bo‘lmagan suhbat.';complete(2)}};
+
+/* Chizish */
+const pad=$('#pad'),p=pad.getContext('2d');let pt=null,len=0,hue=300;
+function fit(){const w=pad.clientWidth,h=pad.clientHeight;if(pad.width!=w||pad.height!=h){pad.width=w;pad.height=h}}
+const pos=e=>{const r=pad.getBoundingClientRect();return[(e.clientX-r.x)*pad.width/r.width,(e.clientY-r.y)*pad.height/r.height]};
+pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);pt=pos(e)};
+pad.onpointerup=pad.onpointercancel=()=>pt=null;
+pad.onpointermove=e=>{if(!pt)return;const q=pos(e);p.lineCap='round';hue+=2;
+for(const[w,a]of[[18,.08],[8,.25],[3,1]]){p.strokeStyle=`hsla(${250+Math.sin(hue/60)*70},100%,${w==3?85:65}%,${a})`;p.lineWidth=w;p.beginPath();p.moveTo(...pt);p.lineTo(...q);p.stroke()}
+len+=Math.hypot(q[0]-pt[0],q[1]-pt[1]);pt=q;if(len>600&&!done[3]){$('#dtext').textContent='Haqiqiy rassom ekansan!';complete(3)}};
+$('#clear').onclick=()=>p.clearRect(0,0,pad.width,pad.height);
+
+/* Yashirin syurprizlar */
+let moon=0;$('#moon').onclick=()=>{if(++moon%3)return chime(880,.08);say('Yashirin sirni topding! Tilak tila, yulduzlar yog‘yapti.');for(let i=0;i<9;i++)setTimeout(()=>burst(R(0,W),R(0,H*.4),40,6),i*200)};
+addEventListener('pointerdown',e=>{if(e.target.closest('button,canvas#pad'))return;const f=flies.find(f=>Math.hypot(f.x-e.clientX,f.y-e.clientY)<32);
+if(f){f.vy=-7;burst(f.x,f.y,40);say('Kapalakni tutding! U senga omad olib keldi.')}else burst(e.clientX,e.clientY,10,2)});
+</script>
+</body>
+</html>
